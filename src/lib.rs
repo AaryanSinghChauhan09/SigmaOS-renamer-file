@@ -4,7 +4,7 @@
 //! # SigmaOS Renamer File
 //!
 //! A single & batch file renamer SigmaOS-native component
-//! Omarchy desktop environment running on Hyprland with the Catppuccin Mocha
+//! SigmaOS desktop environment running on Hyprland with the Catppuccin Mocha
 //! colour palette. Provides rule-based rename plans, conflict detection, undo
 //! history, and live pattern preview — all with zero external dependencies.
 
@@ -457,9 +457,9 @@ mod tests {
         // Arrange
         let rule = RenameRule::Case(CaseKind::TitleCase);
         // Act
-        let result = rule.apply_to_stem("hello world from omarchy", 0);
+        let result = rule.apply_to_stem("hello world from sigmaos", 0);
         // Assert
-        assert_eq!(result, "Hello World From Omarchy");
+        assert_eq!(result, "Hello World From SigmaOS");
     }
 
     // ── 5. Trim collapses inner whitespace ───────────────────────────────────
