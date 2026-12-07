@@ -101,15 +101,15 @@ impl RenameRule {
     /// Validate the rule's own parameters, returning an error if misconfigured.
     pub fn validate(&self) -> Result<(), RenamerError> {
         match self {
-            Self::FindReplace { find, .. } if find.is_empty() => {
-                Err(RenamerError::InvalidRule("find pattern must not be empty".into()))
-            }
-            Self::Numbering { step, .. } if *step == 0 => {
-                Err(RenamerError::InvalidRule("numbering step must be ≥ 1".into()))
-            }
-            Self::Numbering { width, .. } if *width > 20 => {
-                Err(RenamerError::InvalidRule("numbering width must be ≤ 20".into()))
-            }
+            Self::FindReplace { find, .. } if find.is_empty() => Err(RenamerError::InvalidRule(
+                "find pattern must not be empty".into(),
+            )),
+            Self::Numbering { step, .. } if *step == 0 => Err(RenamerError::InvalidRule(
+                "numbering step must be ≥ 1".into(),
+            )),
+            Self::Numbering { width, .. } if *width > 20 => Err(RenamerError::InvalidRule(
+                "numbering width must be ≤ 20".into(),
+            )),
             _ => Ok(()),
         }
     }
@@ -119,7 +119,13 @@ impl RenameRule {
     pub fn apply_to_stem(&self, stem: &str, index: u32) -> String {
         match self {
             Self::FindReplace { find, replace } => stem.replace(find.as_str(), replace.as_str()),
-            Self::Numbering { prefix, start, step, width, suffix } => {
+            Self::Numbering {
+                prefix,
+                start,
+                step,
+                width,
+                suffix,
+            } => {
                 let n = start + index * step;
                 format!("{prefix}{n:0>width$}{suffix}{stem}", width = width)
             }
@@ -207,13 +213,7 @@ impl RenamePlan {
     pub fn preview(&self) -> String {
         self.entries
             .iter()
-            .map(|e| {
-                format!(
-                    "{} → {}",
-                    e.original.display(),
-                    e.proposed.display()
-                )
-            })
+            .map(|e| format!("{} → {}", e.original.display(), e.proposed.display()))
             .collect::<Vec<_>>()
             .join("\n")
     }
@@ -331,15 +331,18 @@ impl UndoHistory {
 
     /// Pop the most recent batch, returning the reversed entries (new→old).
     pub fn pop_undo(&mut self) -> Result<Vec<RenameEntry>, RenamerError> {
-        self.stack.pop_back().map(|batch| {
-            batch
-                .into_iter()
-                .map(|e| RenameEntry {
-                    original: e.proposed,
-                    proposed: e.original,
-                })
-                .collect()
-        }).ok_or(RenamerError::EmptyHistory)
+        self.stack
+            .pop_back()
+            .map(|batch| {
+                batch
+                    .into_iter()
+                    .map(|e| RenameEntry {
+                        original: e.proposed,
+                        proposed: e.original,
+                    })
+                    .collect()
+            })
+            .ok_or(RenamerError::EmptyHistory)
     }
 
     /// How many undo levels are currently available.
@@ -352,15 +355,11 @@ impl UndoHistory {
 
 /// Preview how a single filename transforms under a rule chain without building
 /// a full plan.
-pub fn preview_name(
-    file_name: &str,
-    rules: &[RenameRule],
-    index: u32,
-) -> String {
+pub fn preview_name(file_name: &str, rules: &[RenameRule], index: u32) -> String {
     let (stem, ext) = split_stem_ext(file_name);
-    let new_stem = rules.iter().fold(stem.to_owned(), |acc, rule| {
-        rule.apply_to_stem(&acc, index)
-    });
+    let new_stem = rules
+        .iter()
+        .fold(stem.to_owned(), |acc, rule| rule.apply_to_stem(&acc, index));
     if ext.is_empty() {
         new_stem
     } else {
@@ -466,7 +465,9 @@ mod tests {
     #[test]
     fn test_trim_collapses_inner_whitespace() {
         // Arrange
-        let rule = RenameRule::Trim { collapse_inner: true };
+        let rule = RenameRule::Trim {
+            collapse_inner: true,
+        };
         // Act
         let result = rule.apply_to_stem("  my  file   name  ", 0);
         // Assert
@@ -491,10 +492,7 @@ mod tests {
     #[test]
     fn test_plan_builder_produces_correct_proposed_paths() {
         // Arrange
-        let paths = vec![
-            pb("/home/user/IMG_001.jpg"),
-            pb("/home/user/IMG_002.jpg"),
-        ];
+        let paths = vec![pb("/home/user/IMG_001.jpg"), pb("/home/user/IMG_002.jpg")];
         let builder = PlanBuilder::new()
             .add_rule(RenameRule::FindReplace {
                 find: "IMG".into(),
@@ -583,9 +581,18 @@ mod tests {
         // Arrange
         let plan = RenamePlan {
             entries: vec![
-                RenameEntry { original: pb("/a.txt"), proposed: pb("/a.txt") }, // unchanged
-                RenameEntry { original: pb("/b.txt"), proposed: pb("/B.txt") }, // changed
-                RenameEntry { original: pb("/c.txt"), proposed: pb("/d.txt") }, // changed
+                RenameEntry {
+                    original: pb("/a.txt"),
+                    proposed: pb("/a.txt"),
+                }, // unchanged
+                RenameEntry {
+                    original: pb("/b.txt"),
+                    proposed: pb("/B.txt"),
+                }, // changed
+                RenameEntry {
+                    original: pb("/c.txt"),
+                    proposed: pb("/d.txt"),
+                }, // changed
             ],
         };
         // Act
@@ -618,10 +625,19 @@ mod tests {
     fn test_undo_history_max_depth_evicts_oldest() {
         // Arrange
         let mut history = UndoHistory::new(2);
-        history.push(vec![RenameEntry { original: pb("/1.txt"), proposed: pb("/a.txt") }]);
-        history.push(vec![RenameEntry { original: pb("/2.txt"), proposed: pb("/b.txt") }]);
-        history.push(vec![RenameEntry { original: pb("/3.txt"), proposed: pb("/c.txt") }]); // evicts batch 1
-        // Act
+        history.push(vec![RenameEntry {
+            original: pb("/1.txt"),
+            proposed: pb("/a.txt"),
+        }]);
+        history.push(vec![RenameEntry {
+            original: pb("/2.txt"),
+            proposed: pb("/b.txt"),
+        }]);
+        history.push(vec![RenameEntry {
+            original: pb("/3.txt"),
+            proposed: pb("/c.txt"),
+        }]); // evicts batch 1
+             // Act
         let d = history.depth();
         let last = history.pop_undo().unwrap();
         // Assert
