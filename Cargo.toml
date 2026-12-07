@@ -1,10 +1,10 @@
 [package]
-name = "sigmaos-office-component"
+name = "sigmaos-renamer-file"
 version = "0.1.0"
 edition = "2021"
 authors = ["SigmaOS Team"]
 license = "GPL-3.0-or-later"
-description = "SigmaOS office component with sophisticated implementation"
+description = "Single & batch file renamer (pyRenamer-style)"
 
 [dependencies]
 anyhow = "1.0"
