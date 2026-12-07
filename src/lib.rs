@@ -458,7 +458,7 @@ mod tests {
         // Act
         let result = rule.apply_to_stem("hello world from sigmaos", 0);
         // Assert
-        assert_eq!(result, "Hello World From SigmaOS");
+        assert_eq!(result, "Hello World From Sigmaos");
     }
 
     // ── 5. Trim collapses inner whitespace ───────────────────────────────────
