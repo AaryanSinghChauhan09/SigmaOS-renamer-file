@@ -8,9 +8,9 @@
 //! colour palette. Provides rule-based rename plans, conflict detection, undo
 //! history, and live pattern preview — all with zero external dependencies.
 
-use std::collections::{HashMap, HashSet, VecDeque};
+use std::collections::{HashSet, VecDeque};
 use std::fmt;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 // ─── Error types ────────────────────────────────────────────────────────────
 
