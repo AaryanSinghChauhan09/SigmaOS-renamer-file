@@ -1,6 +1,6 @@
 ---
 name: sigmaos-renamer-file-maintenance
-description: Maintain SigmaOS-renamer-file (system): Single & batch file renamer (pyRenamer-style)
+description: "Maintain SigmaOS-renamer-file (system): Single & batch file renamer (pyRenamer-style)"
 ---
 
 # SigmaOS-renamer-file Maintenance & Parity Skill
