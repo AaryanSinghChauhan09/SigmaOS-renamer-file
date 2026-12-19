@@ -1,47 +1,30 @@
 # SigmaOS-renamer-file Component Wiki
 
-## Overview
-SigmaOS-renamer-file provides component for the SigmaOS operating system. It demonstrates the subsystem and integration within the SigmaOS ecosystem, following the principles of clear abstraction and deterministic initialization.
+Single & batch file renamer (pyRenamer-style)
 
-## Principles
-- **Single Responsibility**: Each component has a single well-defined purpose
-- **SigmaOS-renamer-file Abstraction**: Clear abstraction over the component's APIs and functionality
-- **Fail-Fast on SigmaOS-renamer-file Initialization Errors**: Fail-fast principle for initialization errors
-- **Deterministic SigmaOS-renamer-file Setup**: Deterministic initialization and configuration
-- **Clear Abstraction Over SigmaOS-renamer-file APIs**: Well-defined, clear APIs
-- **Composition over Inheritance for SigmaOS-renamer-file extensions**: Use composition patterns for extensions
+## Component contract
 
-## Architecture
-SigmaOS-renamer-file follows a SigmaOS-renamer-file pattern:
-- **SigmaOS-renamer-file Core**: Provides SigmaOS-renamer-file support, SigmaOS-renamer-file management, and SigmaOS-renamer-file tracking
-- **Management**: Supports SigmaOS-renamer-file management, SigmaOS-renamer-file configuration, and SigmaOS-renamer-file lifecycle
-- **Tracking**: Supports SigmaOS-renamer-file status, SigmaOS-renamer-file tracking, and SigmaOS-renamer-file lifecycle
-- **Error Handling**: Fail-fast on invalid SigmaOS-renamer-file configurations or unsupported SigmaOS-renamer-file types
+- **Maturity:** Implemented
 
-## API
-The component provides the following public APIs:
-- Manage a SigmaOS-renamer-file by given configuration
-- Register a SigmaOS-renamer-file by given name
-- Get SigmaOS-renamer-file status and SigmaOS-renamer-file availability
-- Track SigmaOS-renamer-file management and SigmaOS-renamer-file tracking
-- Error types for SigmaOS-renamer-file failure scenarios or unsupported SigmaOS-renamer-file types
+## Engineering principles
 
-## Test Structure (Arrange-Act-ASSERT)
-All tests follow the AAA pattern:
-1. **Arrange**: Set up test environment with specific SigmaOS-renamer-file configuration
-2. **Act**: Execute the code under test (SigmaOS-renamer-file init, SigmaOS-renamer-file management)
-3. **Assert**: Verify the expected SigmaOS-renamer-file results
+SigmaOS components follow fleet-wide rules: single responsibility,
+fail-fast errors, secure defaults, SOLID/GRASP, DRY/KISS/YAGNI,
+AAA + FIRST testing, SigmaOS identity only, GPL-3.0-or-later, and
+`#![forbid(unsafe_code)]` outside kernel/driver modules.
 
-## Development
-- Follows best practices with clear abstraction boundaries
-- SigmaOS-renamer-file initialization is best-effort; gracefully degrades on unsupported configurations
-- Comprehensive error types for all SigmaOS-renamer-file failure scenarios
-- Unit tests provided for SigmaOS-renamer-file management and configuration
-- Integration tests for full SigmaOS-renamer-file system with actual SigmaOS-renamer-file integration
+## Development & verification
 
-## TODO
-- Add support for additional SigmaOS-renamer-file types
-- Expand SigmaOS-renamer-file capabilities (SigmaOS-renamer-file features, SigmaOS-renamer-file configurations, SigmaOS-renamer-file tracking)
-- Add lifecycle features (SigmaOS-renamer-file tracking, SigmaOS-renamer-file lifecycle, SigmaOS-renamer-file propagation)
-- Create integration tests with actual SigmaOS-renamer-file systems and SigmaOS-renamer-file integration
-- Implement SigmaOS-renamer-file persistence and SigmaOS-renamer-file state management
+- Run the build/test/lint gates documented in `AGENTS.md` and `README.md`
+  before committing (e.g. `cargo build`, `cargo test`,
+  `cargo clippy -- -D warnings`, `cargo fmt --check` for Rust crates).
+- Agents must read `.agents/skills/sigmaos-renamer-file-maintenance/SKILL.md` before changing code, tests, manifests, or docs.
+
+## See Also
+
+- [Home](Home.md)
+- [SigmaOS connector](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet registry and hub
+
+---
+
+*This page summarizes registry metadata; implementation status is established from the component repository's source, CI, and release evidence.*
