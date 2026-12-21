@@ -4,7 +4,7 @@ Single & batch file renamer (pyRenamer-style)
 
 ## Overview
 
-`SigmaOS-renamer-file` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-renamer-file` — Single & batch file renamer (pyRenamer-style). It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
