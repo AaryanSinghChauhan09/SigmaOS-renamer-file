@@ -3,7 +3,7 @@
 - **Description:** Single & batch file renamer (pyRenamer-style)
 - **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~890 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Depends on:** `SigmaOS-system`
 
 ## CLI
