@@ -1,6 +1,7 @@
 [component]
 name = "SigmaOS-renamer-file"
 description = "Single & batch file renamer (pyRenamer-style)"
+language = "rust"
 license = "GPL-3.0-or-later"
 version = "0.1.0"
 tier = 5
